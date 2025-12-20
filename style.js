@@ -14,24 +14,24 @@ let getComputerChoice = function() {
     }
 }
 
-// console.log(getComputerChoice());
+// console.log(getComputerChoice());    
 
-let getHumanChoice = function() {
-    let choice = prompt("Choose 'Rock', 'Paper' or 'Scissors':");
-    choice = choice.toLowerCase();
-    if (choice == "rock") {
-        return choice;
-    }
-    else if (choice == "paper") {
-        return choice;
-    }
-    else if (choice == "scissors") {
-        return choice;
-    }
-    else {
-        alert("Only enter rock, paper or scissors");
-    }
-}
+// let getHumanChoice = function() {
+//     let choice = prompt("Choose 'Rock', 'Paper' or 'Scissors':");
+//     choice = choice.toLowerCase();
+//     if (choice == "rock") {
+//         return choice;
+//     }
+//     else if (choice == "paper") {
+//         return choice;
+//     }
+//     else if (choice == "scissors") {
+//         return choice;
+//     }
+//     else {
+//         alert("Only enter rock, paper or scissors");
+//     }
+// }
 
 // console.log(getHumanChoice());
 
@@ -68,12 +68,30 @@ let playRound = function(human_choice, computer_choice) {
     }
 }
 
-let playGame = function() {
-    for(let i = 0; i < 5; i++) {
-        let computerChoice = getComputerChoice();
-        let humanChoice = getHumanChoice();
-        playRound(humanChoice, computerChoice);
-    }
-}
+// let playGame = function() {
+//     for(let i = 0; i < 5; i++) {
+//         let computerChoice = getComputerChoice();
+//         let humanChoice = getHumanChoice();
+//         playRound(humanChoice, computerChoice);
+//     }
+// }
+// playGame();
 
-playGame();
+
+// const rock = document.querySelector("#rock");
+// rock.addEventListener("click", () => {
+//     playRound("rock" , getComputerChoice());
+// });
+
+const buttons = document.querySelectorAll("button");
+for (let i = 0; i < buttons.length; i++) {
+    let humanChoice;
+    switch(i) {
+        case 0: humanChoice = "rock";break;
+        case 1: humanChoice = "paper";break;
+        case 2: humanChoice = "scissors";break;
+    }
+    buttons[i].addEventListener("click", () => {
+        playRound(humanChoice, getComputerChoice());
+    })
+}
