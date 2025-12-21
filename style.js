@@ -129,10 +129,13 @@ let playRound = function(human_choice, computer_choice) {
 
 const home = document.querySelector("#home");
 home.addEventListener("click", (e) => {
+    let humanChoice = "";
     switch(e.target.id) {
         case "rock": humanChoice = "rock"; break;
         case "paper": humanChoice = "paper"; break;
         case "scissors": humanChoice = "scissors"; break;
     }
-    playRound(humanChoice, getComputerChoice());
+    if (humanChoice) {
+        playRound(humanChoice, getComputerChoice());
+    }
 });
