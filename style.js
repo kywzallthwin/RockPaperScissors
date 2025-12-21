@@ -114,15 +114,25 @@ let playRound = function(human_choice, computer_choice) {
     resultsContainer.appendChild(content);
 }
 
-const buttons = document.querySelectorAll("button");
-for (let i = 0; i < buttons.length; i++) {
-    let humanChoice;
-    switch(i) {
-        case 0: humanChoice = "rock";break;
-        case 1: humanChoice = "paper";break;
-        case 2: humanChoice = "scissors";break;
+// const buttons = document.querySelectorAll("button");
+// for (let i = 0; i < buttons.length; i++) {
+//     let humanChoice;
+//     switch(i) {
+//         case 0: humanChoice = "rock";break;
+//         case 1: humanChoice = "paper";break;
+//         case 2: humanChoice = "scissors";break;
+//     }
+//     buttons[i].addEventListener("click", () => {
+//         playRound(humanChoice, getComputerChoice());
+//     })
+// }
+
+const home = document.querySelector("#home");
+home.addEventListener("click", (e) => {
+    switch(e.target.id) {
+        case "rock": humanChoice = "rock"; break;
+        case "paper": humanChoice = "paper"; break;
+        case "scissors": humanChoice = "scissors"; break;
     }
-    buttons[i].addEventListener("click", () => {
-        playRound(humanChoice, getComputerChoice());
-    })
-}
+    playRound(humanChoice, getComputerChoice());
+});
