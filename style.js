@@ -13,7 +13,6 @@ let getComputerChoice = function() {
         return "scissors";
     }
 }
-
 // console.log(getComputerChoice());    
 
 // let getHumanChoice = function() {
@@ -32,40 +31,65 @@ let getComputerChoice = function() {
 //         alert("Only enter rock, paper or scissors");
 //     }
 // }
-
 // console.log(getHumanChoice());
+
 
 let humanScore = 0;
 let computerScore = 0;
-
 let playRound = function(human_choice, computer_choice) {
+    let resultText = "";
     if(computer_choice == "rock" && human_choice == "paper") {
         humanScore++;
-        return console.log("You win!Paper beats Rock");
+        resultText = "You win!Paper beats Rock";
     }
     else if(computer_choice == "rock" && human_choice == "scissors") {
         computerScore++;
-        return console.log("You lose!Rock beats Scissors");
+        resultText = "You lose!Rock beats Scissors";
     }
     else if(computer_choice == "paper" && human_choice == "rock") {
         computerScore++;
-        return console.log("You lose!Paper beats Rock");
+        resultText = "You lose!Paper beats Rock";
     }
     else if(computer_choice == "paper" && human_choice == "scissors") {
         humanScore++;
-        return console.log("You win!Scissors beat paper");
+        resultText = "You win!Scissors beat paper";
     }
     else if(computer_choice == "scissors" && human_choice == "paper") {
         computerScore++;
-        return console.log("You lose!Scissors beat paper");
+        resultText = "You lose!Scissors beat paper";
     }
     else if(computer_choice == "scissors" && human_choice == "rock") {
         humanScore++;
-        return console.log("You win!Rock beats Scissors");
+        resultText = "You win!Rock beats Scissors";
     }
     else {
-        return console.log(`No one wins!${human_choice} cannot beats ${computer_choice}`);
+        resultText = `No one wins!${human_choice} cannot beats ${computer_choice}`;
     }
+    const resultsContainer = document.querySelector("#resultsContainer");
+    const content = document.createElement("div");
+    content.classList.add("content");
+
+    const result = document.createElement("p");
+    result.textContent = resultText;
+    const runningScore1 = document.createElement("p");
+    runningScore1.textContent = "HumanScore: " + humanScore;
+    const runningScore2 = document.createElement("p");
+    runningScore2.textContent = "ComputerScore: " + computerScore;
+
+    // content.textContent = resultText;
+    content.appendChild(result);
+    content.appendChild(runningScore1);
+    content.appendChild(runningScore2);
+    
+    const winner = document.createElement("p");
+    if (humanScore === 5) {
+        winner.textContent = "Congratulation!! You Won!!"
+    } else if (computerScore === 5) {
+        winner.textContent = "Computer Won!!";
+    }
+    content.appendChild(winner);
+    
+    resultsContainer.appendChild(content);
 }
 
 // let playGame = function() {
@@ -77,11 +101,6 @@ let playRound = function(human_choice, computer_choice) {
 // }
 // playGame();
 
-
-// const rock = document.querySelector("#rock");
-// rock.addEventListener("click", () => {
-//     playRound("rock" , getComputerChoice());
-// });
 
 const buttons = document.querySelectorAll("button");
 for (let i = 0; i < buttons.length; i++) {
