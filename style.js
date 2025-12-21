@@ -1,12 +1,12 @@
 console.log("Hello World");
 
 let getComputerChoice = function() {
-    let randomNum = Math.floor(Math.random() * 10);
+    let randomNum = Math.floor(Math.random() * 3);
 
-    if (randomNum == 0 || randomNum == 1 || randomNum == 2) {
+    if (randomNum == 0) {
         return "rock";
     }
-    else if (randomNum == 3 || randomNum == 4 || randomNum == 5) {
+    else if (randomNum == 1) {
         return "paper";
     }
     else {
